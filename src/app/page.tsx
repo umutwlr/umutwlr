@@ -17,6 +17,7 @@ export default function Home() {
   const [arama, setArama] = useState("");
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState("");
+  const [aktifDiziIndex, setAktifDiziIndex] = useState(0);
 
   useEffect(() => {
     async function dizileriGetir() {
@@ -38,6 +39,18 @@ export default function Home() {
     dizileriGetir();
   }, []);
 
+  useEffect(() => {
+    if (diziler.length < 2) return;
+
+    const zamanlayici = setInterval(() => {
+      setAktifDiziIndex((onceki) => (onceki + 1) % diziler.length);
+    }, 5000);
+
+    return () => clearInterval(zamanlayici);
+  }, [diziler]);
+
+  const aktifDizi = diziler[aktifDiziIndex];
+
   const filtrelenmisDiziler = diziler.filter((dizi) =>
     dizi.title.toLocaleLowerCase("tr-TR").includes(
       arama.toLocaleLowerCase("tr-TR")
@@ -54,7 +67,8 @@ export default function Home() {
           </Link>
         </div>
       </header>
-      <nav className="mx-auto mt-3 flex max-w-7xl flex-wrap gap-5 text-sm text-gray-300">
+
+      <nav className="mx-auto mt-3 flex max-w-7xl flex-wrap gap-5 px-5 text-sm text-gray-300">
         <Link href="/">Ana Sayfa</Link>
         <a href="#diziler">Diziler</a>
         <Link href="/giris">Giriş Yap</Link>
@@ -65,7 +79,7 @@ export default function Home() {
         <Link href="/admin">Yönetici</Link>
       </nav>
 
-      <section className="relative overflow-hidden bg-gradient-to-r from-[#450707] via-[#210606] to-black px-6 py-24">
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#450707] via-[#210606] to-black px-6 py-20">
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 font-bold tracking-[0.3em] text-red-400">
             UMUTWLRDİZİ'YE HOŞ GELDİN
@@ -89,6 +103,63 @@ export default function Home() {
           </a>
         </div>
       </section>
+
+      {aktifDizi && (
+        <section className="mx-auto max-w-7xl px-5 pt-12">
+          <p className="mb-5 font-bold tracking-widest text-red-500">
+            ÖNE ÇIKAN DİZİLER
+          </p>
+
+          <div className="relative flex min-h-[360px] overflow-hidden rounded-3xl border border-white/10 bg-[#181818] md:min-h-[440px]">
+            {aktifDizi.poster_url && (
+              <img
+                key={aktifDizi.id}
+                src={aktifDizi.poster_url}
+                alt={aktifDizi.title}
+                className="absolute inset-0 h-full w-full object-cover opacity-40 transition-opacity duration-700"
+              />
+            )}
+
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
+
+            <div className="relative z-10 flex max-w-2xl flex-col justify-center p-8 md:p-14">
+              <p className="font-bold tracking-widest text-red-400">
+                UMUTWLRDİZİ ÖNERİYOR
+              </p>
+
+              <h2 className="mt-4 text-4xl font-black md:text-6xl">
+                {aktifDizi.title}
+              </h2>
+
+              <p className="mt-5 line-clamp-3 text-gray-300">
+                {aktifDizi.description || "Bu dizinin bölümlerini keşfet."}
+              </p>
+
+              <Link
+                href={`/series/${aktifDizi.slug}`}
+                className="mt-8 w-fit rounded-lg bg-red-700 px-7 py-4 font-bold transition hover:bg-red-600"
+              >
+                Diziyi İzle →
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-5 flex justify-center gap-3">
+            {diziler.map((dizi, index) => (
+              <button
+                key={dizi.id}
+                onClick={() => setAktifDiziIndex(index)}
+                aria-label={`${dizi.title} afişini göster`}
+                className={`h-2.5 rounded-full transition-all ${
+                  index === aktifDiziIndex
+                    ? "w-10 bg-red-600"
+                    : "w-3 bg-gray-600 hover:bg-gray-400"
+                }`}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section id="diziler" className="mx-auto max-w-7xl px-6 py-14">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
