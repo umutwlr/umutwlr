@@ -27,10 +27,9 @@ export default function Home() {
         .order("title");
 
       if (error) {
-        setHata("Diziler yüklenemedi: " + error.message);
+        setHata(error.message);
       } else {
         setDiziler(data || []);
-        setHata("");
       }
 
       setYukleniyor(false);
@@ -46,89 +45,89 @@ export default function Home() {
   );
 
   return (
-    <main className="min-h-screen bg-[#090909] text-white">
-      <header className="sticky top-0 z-10 border-b border-gray-800 bg-black/95 px-6 py-5">
+    <main className="min-h-screen bg-[#080808] text-white">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-black/90 px-5 py-4 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
-          <Link href="/" className="text-2xl font-black text-red-600">
-            UMUTWLRDİZİ
+          <Link href="/" className="text-2xl font-black tracking-tight">
+            UMUT<span className="text-red-600">WLR</span>
+            <span className="text-red-500">DİZİ</span>
           </Link>
-
-          <nav className="flex flex-wrap items-center gap-4 text-sm text-gray-300">
-            <Link href="/">Ana Sayfa</Link>
-            <a href="#diziler">Diziler</a>
-            <Link href="/giris">Giriş Yap</Link>
-            <Link href="/kayit" className="rounded-lg bg-red-700 px-4 py-2 font-bold">
-              Üye Ol
-            </Link>
-            <Link href="/profil">Profilim</Link>
-            <Link href="/listem">❤️ Listem</Link>
-            <Link href="/gecmisim">İzleme Geçmişim</Link>
-            <Link href="/admin">Yönetici</Link>
-          </nav>
         </div>
       </header>
+      <nav className="mx-auto mt-3 flex max-w-7xl flex-wrap gap-5 text-sm text-gray-300">
+        <Link href="/">Ana Sayfa</Link>
+        <a href="#diziler">Diziler</a>
+        <Link href="/giris">Giriş Yap</Link>
+        <Link href="/kayit">Üye Ol</Link>
+        <Link href="/profil">Profilim</Link>
+        <Link href="/listem">❤️ Listem</Link>
+        <Link href="/gecmisim">İzleme Geçmişim</Link>
+        <Link href="/admin">Yönetici</Link>
+      </nav>
 
-      <section className="relative overflow-hidden bg-gradient-to-r from-red-950 via-[#260707] to-black px-6 py-24">
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#450707] via-[#210606] to-black px-6 py-24">
         <div className="relative mx-auto max-w-7xl">
-          <p className="mb-4 font-bold tracking-[0.3em] text-red-400">
-            UMUTWLRDİZİ PLATFORMU
+          <p className="mb-5 font-bold tracking-[0.3em] text-red-400">
+            UMUTWLRDİZİ'YE HOŞ GELDİN
           </p>
 
-          <h1 className="max-w-3xl text-4xl font-black md:text-6xl">
-            Sevdiğin Diziler,
-            <span className="text-red-500"> Tek Adreste.</span>
+          <h1 className="max-w-3xl text-5xl font-black leading-tight md:text-7xl">
+            En Sevdiğin Diziler
+            <span className="block text-red-500">Tek Adreste!</span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-gray-300">
+          <p className="mt-6 max-w-xl text-lg text-gray-300">
             Şefkat Tepe, Sungurlar, Tek Türkiye ve daha fazlası.
-            Bölümleri keşfet, kaldığın yerden izlemeye devam et.
+            Dizilerini keşfet ve izlemeye başla.
           </p>
 
-          <a href="#diziler" className="mt-8 inline-block rounded-lg bg-red-700 px-7 py-3 font-bold">
-            Dizileri Keşfet
+          <a
+            href="#diziler"
+            className="mt-8 inline-block rounded-lg bg-red-700 px-8 py-4 font-bold transition hover:bg-red-600"
+          >
+            Dizileri Keşfet →
           </a>
         </div>
       </section>
 
-      <section id="diziler" className="mx-auto max-w-7xl px-6 py-12">
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-3xl font-black">
-            <span className="text-red-600">●</span> Diziler
-          </h2>
+      <section id="diziler" className="mx-auto max-w-7xl px-6 py-14">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
+          <div>
+            <p className="font-bold tracking-widest text-red-500">
+              KEŞFET
+            </p>
+            <h2 className="mt-2 text-3xl font-black">Dizilerimiz</h2>
+          </div>
 
           <input
             type="search"
             placeholder="Dizi ara..."
             value={arama}
             onChange={(e) => setArama(e.target.value)}
-            className="w-full rounded-lg border border-gray-700 bg-[#181818] p-3 md:w-64"
+            className="w-full rounded-xl border border-gray-700 bg-[#181818] p-4 outline-none focus:border-red-600 md:w-72"
           />
         </div>
 
         {yukleniyor ? (
           <p className="text-gray-400">Diziler yükleniyor...</p>
         ) : hata ? (
-          <p className="rounded-lg border border-red-700 bg-red-950 p-4 text-red-300">
-            {hata}
-          </p>
+          <p className="text-red-400">Diziler yüklenemedi: {hata}</p>
         ) : filtrelenmisDiziler.length === 0 ? (
-          <p className="text-gray-400">
-            Henüz yayınlanmış dizi bulunamadı.
-          </p>
+          <p className="text-gray-400">Dizi bulunamadı.</p>
         ) : (
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {filtrelenmisDiziler.map((dizi) => (
               <Link
                 key={dizi.id}
                 href={`/series/${dizi.slug}`}
-                className="group overflow-hidden rounded-xl border border-gray-800 bg-[#181818] transition hover:-translate-y-1 hover:border-red-600"
+                className="group overflow-hidden rounded-2xl border border-white/10 bg-[#151515] transition duration-300 hover:-translate-y-2 hover:border-red-600"
               >
                 <div className="aspect-[2/3] overflow-hidden bg-gradient-to-br from-red-950 to-black">
                   {dizi.poster_url ? (
                     <img
                       src={dizi.poster_url}
                       alt={dizi.title}
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center p-4 text-center text-2xl font-black text-red-500">
@@ -149,8 +148,11 @@ export default function Home() {
         )}
       </section>
 
-      <footer className="border-t border-gray-800 px-6 py-8 text-center text-sm text-gray-500">
-        © 2026 UMUTWLRDİZİ · Tüm hakları saklıdır.
+      <footer className="border-t border-white/10 bg-black px-6 py-10 text-center text-sm text-gray-500">
+        <p className="text-xl font-black text-white">
+          UMUT<span className="text-red-600">WLRDİZİ</span>
+        </p>
+        <p className="mt-3">© 2026 UMUTWLRDİZİ</p>
       </footer>
     </main>
   );
