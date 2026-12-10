@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
@@ -25,7 +25,6 @@ type Yorum = {
   comment: string | null;
   created_at: string;
 };
-
 function videoAdresi(url: string, provider: string) {
   if (provider === "youtube") {
     const match = url.match(
@@ -44,7 +43,7 @@ function videoAdresi(url: string, provider: string) {
   return url;
 }
 
-export default function DiziSayfasi() {
+function DiziSayfasiIcerik() {
   const params = useParams();
   const id = decodeURIComponent(String(params.id || ""));
 
@@ -120,7 +119,6 @@ export default function DiziSayfasi() {
       }
 
       await yorumlariGetir(diziData.id);
-
       setYukleniyor(false);
     }
 
@@ -149,8 +147,7 @@ export default function DiziSayfasi() {
       }
     }
   }
-
-  async function listeyeEkle() {
+async function listeyeEkle() {
     const { data: userData } = await supabase.auth.getUser();
 
     if (!userData.user) {
@@ -211,7 +208,7 @@ export default function DiziSayfasi() {
       }
 
       setIzlenenler((onceki) => onceki.filter((id) => id !== bolumId));
-      setIzlemeMesaji("Bölüm izleme geçmişinden kaldırıldı.");
+      setIzlemeMesaji("Bölüm geçmişten kaldırıldı.");
     } else {
       const { error } = await supabase.from("watch_history").insert({
         episode_id: bolumId,
@@ -384,10 +381,14 @@ export default function DiziSayfasi() {
 
             <p className="mt-3 text-sm text-gray-300">{yorumMesaji}</p>
 
-            <h3 className="mb-4 mt-8 text-xl font-bold">Kullanıcı Yorumları</h3>
+            <h3 className="mb-4 mt-8 text-xl font-bold">
+              Kullanıcı Yorumları
+            </h3>
 
             {yorumlar.length === 0 ? (
-              <p className="text-gray-400">Henüz yorum yok. İlk yorumu sen yaz!</p>
+              <p className="text-gray-400">
+                Henüz yorum yok. İlk yorumu sen yaz!
+              </p>
             ) : (
               <div className="space-y-4">
                 {yorumlar.map((item) => (
@@ -405,10 +406,7 @@ export default function DiziSayfasi() {
                       {item.comment || "Yorum yazılmamış."}
                     </p>
                     <p className="mt-3 text-xs text-gray-500">
-                      {item.user_id === kullaniciId
-                        ? "Senin yorumun"
-                        : "Kullanıcı"}{" "}
-                      · {new Date(item.created_at).toLocaleDateString("tr-TR")}
+                      {new Date(item.created_at).toLocaleDateString("tr-TR")}
                     </p>
                   </article>
                 ))}
@@ -418,5 +416,13 @@ export default function DiziSayfasi() {
         </>
       )}
     </main>
+  );
+}
+
+export default function DiziSayfasi() {
+  return (
+    <Suspense fallback={<p className="p-6 text-white">Dizi yükleniyor...</p>}>
+      <DiziSayfasiIcerik />
+    </Suspense>
   );
 }
