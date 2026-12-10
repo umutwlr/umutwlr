@@ -16,6 +16,7 @@ export default function Home() {
   const [diziler, setDiziler] = useState<Dizi[]>([]);
   const [arama, setArama] = useState("");
   const [yukleniyor, setYukleniyor] = useState(true);
+  const [hata, setHata] = useState("");
 
   useEffect(() => {
     async function dizileriGetir() {
@@ -25,7 +26,13 @@ export default function Home() {
         .eq("is_published", true)
         .order("title");
 
-      if (!error) setDiziler(data || []);
+      if (error) {
+        setHata("Diziler yüklenemedi: " + error.message);
+      } else {
+        setDiziler(data || []);
+        setHata("");
+      }
+
       setYukleniyor(false);
     }
 
@@ -43,16 +50,14 @@ export default function Home() {
       <header className="sticky top-0 z-10 border-b border-gray-800 bg-black/95 px-6 py-5">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <Link href="/" className="text-2xl font-black text-red-600">
-            UMUTWLR
+            UMUTWLRDİZİ
           </Link>
 
           <nav className="flex flex-wrap items-center gap-4 text-sm text-gray-300">
             <Link href="/">Ana Sayfa</Link>
             <a href="#diziler">Diziler</a>
-            <Link href="/giris" className="rounded-lg border border-gray-600 px-4 py-2 hover:border-red-500">
-              Giriş Yap
-            </Link>
-            <Link href="/kayit" className="rounded-lg bg-red-700 px-4 py-2 font-bold hover:bg-red-600">
+            <Link href="/giris">Giriş Yap</Link>
+            <Link href="/kayit" className="rounded-lg bg-red-700 px-4 py-2 font-bold">
               Üye Ol
             </Link>
             <Link href="/profil">Profilim</Link>
@@ -79,7 +84,7 @@ export default function Home() {
             Bölümleri keşfet, kaldığın yerden izlemeye devam et.
           </p>
 
-          <a href="#diziler" className="mt-8 inline-block rounded-lg bg-red-700 px-7 py-3 font-bold hover:bg-red-600">
+          <a href="#diziler" className="mt-8 inline-block rounded-lg bg-red-700 px-7 py-3 font-bold">
             Dizileri Keşfet
           </a>
         </div>
@@ -102,8 +107,14 @@ export default function Home() {
 
         {yukleniyor ? (
           <p className="text-gray-400">Diziler yükleniyor...</p>
+        ) : hata ? (
+          <p className="rounded-lg border border-red-700 bg-red-950 p-4 text-red-300">
+            {hata}
+          </p>
         ) : filtrelenmisDiziler.length === 0 ? (
-          <p className="text-gray-400">Aradığın dizi bulunamadı.</p>
+          <p className="text-gray-400">
+            Henüz yayınlanmış dizi bulunamadı.
+          </p>
         ) : (
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {filtrelenmisDiziler.map((dizi) => (
