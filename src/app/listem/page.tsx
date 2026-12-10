@@ -28,15 +28,23 @@ export default function ListemPage() {
 
       const { data, error } = await supabase
         .from("watchlist")
-        .select("series(id, title, slug, poster_url)")
+        .select("series:series(id, title, slug, poster_url)")
         .eq("user_id", userData.user.id);
 
       if (error) {
         setMessage("Liste yüklenemedi: " + error.message);
       } else {
-        const liste = (data || [])
-          .map((item) => item.series)
-          .filter((dizi): dizi is Dizi => dizi !== null);
+        const liste: Dizi[] = [];
+
+        for (const item of data || []) {
+          const seriesData = item.series;
+
+          if (Array.isArray(seriesData)) {
+            liste.push(...(seriesData as Dizi[]));
+          } else if (seriesData) {
+            liste.push(seriesData as Dizi);
+          }
+        }
 
         setDiziler(liste);
       }
