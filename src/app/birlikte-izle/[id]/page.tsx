@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import type { FormEvent } from "react";
 import { supabase } from "@/lib/supabase";
@@ -68,7 +68,7 @@ type SesDurumu = {
   level: number;
 };
 
-export default function BirlikteIzleSayfasi() {
+function BirlikteIzleIcerik() {
   const params = useParams();
   const router = useRouter();
   const id = String(params.id || "");
@@ -1574,5 +1574,19 @@ export default function BirlikteIzleSayfasi() {
         </section>
       </div>
     </main>
+  );
+}
+
+export default function BirlikteIzleSayfasi() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-[#090909] p-6 text-white">
+          Oda yükleniyor...
+        </main>
+      }
+    >
+      <BirlikteIzleIcerik />
+    </Suspense>
   );
 }
