@@ -997,11 +997,13 @@ export default function BirlikteIzleSayfasi() {
     let aktif = true;
 
     async function baglantilariKontrolEt() {
-      const { data: uyeler, error } = await supabase
-        .from("watch_room_members")
-        .select("user_id")
-        .eq("room_id", oda.id);
+  const odaId = oda?.id;
+  if (!odaId) return;
 
+  const { data: uyeler, error } = await supabase
+    .from("watch_room_members")
+    .select("user_id")
+    .eq("room_id", odaId);
       if (error || !uyeler || !aktif) return;
 
       for (const uye of uyeler) {
