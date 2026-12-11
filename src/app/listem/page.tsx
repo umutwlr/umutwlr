@@ -58,8 +58,11 @@ export default function ListemPage() {
   return (
     <main className="min-h-screen bg-[#090909] p-6 text-white">
       <div className="mx-auto max-w-7xl">
-        <Link href="/" className="text-red-500">
-          ← Ana sayfa
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-lg border border-gray-700 bg-[#181818] px-5 py-3 font-bold text-white transition hover:border-red-600 hover:bg-red-900"
+        >
+          ← Geri Dön
         </Link>
 
         <h1 className="mb-8 mt-8 text-3xl font-black">

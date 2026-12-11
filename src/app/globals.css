@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #090909;
+  --foreground: #ffffff;
 }
 
 @theme inline {
@@ -12,15 +12,47 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Gündüz modu */
+html.light-mode {
+  --background: #f5f5f5;
+  --foreground: #171717;
+  color-scheme: light;
+}
+
+html.light-mode body {
+  background: #f5f5f5 !important;
+  color: #171717 !important;
+}
+
+/* Koyu arka planları aydınlat */
+html.light-mode [class~="bg-[#090909]"],
+html.light-mode [class~="bg-[#080808]"],
+html.light-mode [class~="bg-[#101010]"],
+html.light-mode [class~="bg-[#151515]"],
+html.light-mode [class~="bg-[#181818]"],
+html.light-mode [class~="bg-black"] {
+  background-color: #ffffff !important;
+}
+
+/* Yazıları koyulaştır */
+html.light-mode [class~="text-white"],
+html.light-mode [class~="text-gray-200"],
+html.light-mode [class~="text-gray-300"] {
+  color: #171717 !important;
+}
+
+/* Kenarlıkları aydınlat */
+html.light-mode [class~="border-gray-700"],
+html.light-mode [class~="border-gray-800"] {
+  border-color: #dddddd !important;
+}
+
+/* Gece modu */
+html:not(.light-mode) body {
+  background: #090909;
+  color: #ffffff;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
